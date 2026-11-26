@@ -1,0 +1,25 @@
+[project]
+name = "nux-linux-command-companion"
+version = "0.1.0"
+description = "A command-line companion for exploring, understanding,and mastering Linux commands"
+readme = "README.md"
+authors = [
+    { name = "SamiKhan43", email = "qwertynoob456@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "rich>=15.0.0",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+nux = "nux_linux_command_companion:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
