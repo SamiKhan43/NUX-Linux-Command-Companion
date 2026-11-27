@@ -3,6 +3,8 @@ from rich import box
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
+from rich.markup import escape
+from nux_linux_command_companion.command_service import find_command,search_command
 
 app = typer.Typer(
     help="A command-line companion for exploring and understanding Linux commands.",
@@ -73,6 +75,90 @@ def main(
         "\n[dim]Run 'nux --help' for general help or "
         "'nux <command> --help' for command details.[/dim]\n"
     )
+
+
+def create_table(title: str, *columns: str) -> Table:
+    table = Table(
+        title=title,
+        title_style="bold green",
+        title_justify="left",
+        box=box.ROUNDED,
+        border_style="green",
+        header_style="bold green",
+        expand=True,
+    )
+
+    for index, column in enumerate(columns):
+        table.add_column(
+            column,
+            style="bold green" if index == 0 else "white",
+        )
+
+    return table
+
+
+@app.command()
+def explain(name: str):
+    command = find_command(name)
+
+    if command is None:
+        console.print(f"[red]Command '{escape(name)}' not found.[/red]")
+        raise typer.Exit(code=1)
+
+    console.print(
+        Panel(
+            f"[bold green]{escape(command['name'])}[/bold green]\n"
+            f"{escape(command['description'])}\n\n"
+            f"[bold]Syntax:[/bold] {escape(command['syntax'])}",
+            title="Command Explanation",
+            border_style="green",
+        )
+    )
+
+    sections = [
+        ("Options", "Flag", "Description", "options", "flag"),
+        ("Examples", "Usage", "Description", "examples", "usage"),
+    ]
+
+    for title, first_col, second_col, key, value_key in sections:
+        items = command.get(key, [])
+
+        if not items:
+            continue
+
+        table = create_table(title, first_col, second_col)
+
+        for item in items:
+            table.add_row(
+                escape(item[value_key]),
+                escape(item["description"]),
+            )
+
+        console.print(table)
+
+@app.command()
+def search(keyword: str):
+    result = search_command(keyword)
+
+    if not result:
+        console.print(f"[red]No commands found for '{escape(keyword)}'.[/red]")
+        raise typer.Exit(code=1)
+
+    table = create_table(
+        "Search Results",
+        "Command",
+        "Category",
+        "Description",
+    )
+
+    for command in result:
+        table.add_row(
+            escape(command["name"]),
+            escape(command["category"]),
+            escape(command["description"]),
+        )
+
+    console.print(table)
 
 
 if __name__ == "__main__":
