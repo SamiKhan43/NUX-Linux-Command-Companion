@@ -1,0 +1,38 @@
+{
+    "commands": [
+        {
+            "name": "ls",
+            "category": "files",
+            "description": "List files and directories.",
+            "syntax": "ls [options] [directory]",
+            "options": [
+                {
+                    "flag": "-l",
+                    "description": "Display detailed information."
+                },
+                {
+                    "flag": "-a",
+                    "description": "Include hidden files."
+                },
+                {
+                    "flag": "-h",
+                    "description": "Display file sizes in human-readable format."
+                }
+            ],
+            "examples": [
+                {
+                    "usage": "ls",
+                    "description": "List files in the current directory."
+                },
+                {
+                    "usage": "ls -l",
+                    "description": "Display detailed file information."
+                },
+                {
+                    "usage": "ls -la",
+                    "description": "Display all files, including hidden files, in detailed format."
+                }
+            ]
+        }
+    ]
+}
