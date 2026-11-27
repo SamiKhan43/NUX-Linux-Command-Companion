@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-nux = "nux_linux_command_companion:main"
+nux = "nux_linux_command_companion.main:app"
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
