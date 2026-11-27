@@ -25,3 +25,15 @@ def search_command(keyword: str):
             results.append(command)
 
     return results
+
+def explore_commands(category: str):
+    commands = load_commands()
+    result = []
+
+    category = category.lower()
+
+    for command in commands:
+        if command["category"].lower() == category:
+            result.append(command)
+
+    return result

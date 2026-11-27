@@ -4,7 +4,11 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 from rich.markup import escape
-from nux_linux_command_companion.command_service import find_command,search_command
+from nux_linux_command_companion.command_service import (
+    find_command,
+    search_command,
+    explore_commands,
+)
 
 app = typer.Typer(
     help="A command-line companion for exploring and understanding Linux commands.",
@@ -160,6 +164,28 @@ def search(keyword: str):
 
     console.print(table)
 
+@app.command()
+def explore(category: str):
+    result = explore_commands(category)
+
+    if not result:
+        console.print(
+            f"[red]No commands found in category '{escape(category)}'.[/red]"
+        )
+        raise typer.Exit(code=1)
+
+    table = create_table(
+        "Explore Commands",
+        "Command",
+        "Description",
+    )
+
+    for command in result:
+        table.add_row(
+            escape(command["name"]),
+            escape(command["description"]),
+        )
+    console.print(table)
 
 if __name__ == "__main__":
     app()
