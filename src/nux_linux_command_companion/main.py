@@ -4,10 +4,13 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 from rich.markup import escape
+from rich.prompt import Prompt
 from nux_linux_command_companion.command_service import (
     find_command,
     search_command,
     explore_commands,
+    get_categories,
+    get_command_dna,
 )
 
 app = typer.Typer(
@@ -165,7 +168,28 @@ def search(keyword: str):
     console.print(table)
 
 @app.command()
-def explore(category: str):
+def explore(
+    category: str | None = typer.Argument(default=None)
+):
+    if category is None:
+        categories = get_categories()
+
+        table = create_table("Available Categories", "No.", "Category")
+
+        for index, category_name in enumerate(categories, start=1):
+            table.add_row(str(index), escape(category_name))
+
+        console.print(table)
+
+        choices = [str(i) for i in range(1, len(categories) + 1)]
+
+        choice = Prompt.ask(
+            "Select a category",
+            choices=choices,
+        )
+
+        category = categories[int(choice) - 1]
+        
     result = explore_commands(category)
 
     if not result:
@@ -186,6 +210,34 @@ def explore(category: str):
             escape(command["description"]),
         )
     console.print(table)
+
+
+@app.command()
+def dna(name : str):
+    result = get_command_dna(name)
+
+    if result is None:
+        console.print(f"[red]Command '{escape(name)}' not found.[/red]")
+        raise typer.Exit(code=1)
+
+    if not result:
+        console.print(f"[yellow]No DNA information available for '{escape(name)}'.[/yellow]")
+        raise typer.Exit()
+
+    table = create_table(
+        f"Command DNA: {name}",
+        "Part",
+        "Meaning",
+    )
+
+    for item in result:
+        table.add_row(
+            escape(item["part"]),
+            escape(item["meaning"]),
+        )
+
+    console.print(table)
+
 
 if __name__ == "__main__":
     app()
