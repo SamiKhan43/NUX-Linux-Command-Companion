@@ -10,3 +10,4 @@ def load_commands():
         data = json.load(file)
 
     return data["commands"]
+
