@@ -1,0 +1,8 @@
+{
+    "wrappers": [
+        {
+            "name": "sudo",
+            "description": "Runs a command with elevated privileges."
+        }
+    ]
+}

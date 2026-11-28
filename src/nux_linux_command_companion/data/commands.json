@@ -1,6 +1,25 @@
 {
     "commands": [
         {
+            "name": "apt",
+            "category": "package-management",
+            "description": "Manage software packages on Debian-based Linux distributions.",
+            "syntax": "apt [options] command",
+            "options": [],
+            "examples": [
+                {
+                    "usage": "apt update",
+                    "description": "Refresh package information."
+                }
+            ],
+            "subcommands": [
+                {
+                    "name": "update",
+                    "description": "Refreshes local package information."
+                }
+            ]
+        },
+        {
             "name": "ls",
             "category": "files",
             "description": "List files and directories.",
